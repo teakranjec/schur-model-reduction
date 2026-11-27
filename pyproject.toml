@@ -3,4 +3,8 @@ name = "pythonproject"
 version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.9"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.9.4",
+    "mpmath>=1.4.1",
+    "sympy>=1.12",
+]
