@@ -677,9 +677,7 @@ plt.close()
 print("Graf 2 uspješno je spremljen.")
 
 
-# ------------------------------------------------------------
 # GRAF 3: Pogreška redukcije
-# ------------------------------------------------------------
 
 pogreska_frekvencije = np.linalg.norm(
     G - Gr,
@@ -745,9 +743,7 @@ plt.close()
 print("Graf 3 uspješno je spremljen.")
 
 
-# ------------------------------------------------------------
 # Završetak programa
-# ------------------------------------------------------------
 
 print("\n" + "=" * 60)
 print("Svi grafovi uspješno su spremljeni.")

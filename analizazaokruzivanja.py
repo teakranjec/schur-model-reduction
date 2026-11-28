@@ -10,10 +10,8 @@ from schur import (
 )
 
 
-# ------------------------------------------------------------
 # 1. Matrice izvornog sustava
 # Safonov i Chiang (1989), tablica I, str. 732.
-# ------------------------------------------------------------
 
 A = np.array([
     [-6, -1,   0,  0,   0,  0,  0,   0,  0,  0],
@@ -51,9 +49,7 @@ D = np.zeros((2, 2))
 r = 4
 
 
-# ------------------------------------------------------------
 # 2. Schurova redukcija bez dodatnog zaokruživanja
-# ------------------------------------------------------------
 
 Ar, Br, Cr, Dr, info = schur_balanced_truncation(
     A, B, C, D,
@@ -72,9 +68,7 @@ teorijska_granica = info["error_bound"]
 granica_precizna = 0.001869797708530624
 
 
-# ------------------------------------------------------------
 # 3. Frekvencijska mreža
-# ------------------------------------------------------------
 
 omega = np.concatenate((
     [0.0],
@@ -109,9 +103,7 @@ stabilnost_referentna = np.max(
 )
 
 
-# ------------------------------------------------------------
 # 4. Referentni rezultati
-# ------------------------------------------------------------
 
 print("ANALIZA OSJETLJIVOSTI NA ZAOKRUŽIVANJE")
 print("=" * 80)
@@ -142,9 +134,7 @@ print(
 )
 
 
-# ------------------------------------------------------------
 # 5. Zaokruživanje projekcijskih matrica
-# ------------------------------------------------------------
 
 decimalna_mjesta = [2, 3, 4, 6, 8]
 
@@ -251,9 +241,9 @@ for d in decimalna_mjesta:
     )
 
 
-# ------------------------------------------------------------
+
 # 6. Relativna promjena pogreške
-# ------------------------------------------------------------
+
 
 print("\nRELATIVNA PROMJENA POGREŠKE")
 print("=" * 60)
@@ -269,17 +259,15 @@ for rezultat in rezultati:
     )
 
 
-# ------------------------------------------------------------
 # 7. Direktorij za spremanje grafova
-# ------------------------------------------------------------
+
 
 mapa = Path(__file__).resolve().parent / "grafovi"
 mapa.mkdir(exist_ok=True)
 
 
-# ------------------------------------------------------------
 # GRAF 1: Odstupanje od biortogonalnosti
-# ------------------------------------------------------------
+
 
 biortogonalnosti = [
     rezultat["biortogonalnost"]
@@ -326,9 +314,8 @@ plt.savefig(
 plt.close()
 
 
-# ------------------------------------------------------------
 # GRAF 2: Utjecaj zaokruživanja na pogrešku
-# ------------------------------------------------------------
+
 
 pogreske = [
     rezultat["hinf"]
@@ -382,9 +369,9 @@ plt.savefig(
 plt.close()
 
 
-# ------------------------------------------------------------
+
 # GRAF 3: Pogreška u ovisnosti o frekvenciji
-# ------------------------------------------------------------
+
 
 pozitivne_frekvencije = omega > 0
 
@@ -402,7 +389,7 @@ for rezultat in rezultati:
 
     d = rezultat["decimale"]
 
-    # Radi preglednosti prikazujemo
+    # radi preglednosti prikazujemo
     # samo odabrane brojeve decimalnih mjesta.
 
     if d in [2, 3, 4, 6] and rezultat["stabilan"]:
@@ -448,9 +435,7 @@ plt.savefig(
 plt.close()
 
 
-# ------------------------------------------------------------
-# Završetak programa
-# ------------------------------------------------------------
+# završetak programa
 
 print("\n" + "=" * 60)
 print("Analiza zaokruživanja uspješno je završena.")

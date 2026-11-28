@@ -7,17 +7,15 @@ from scipy.linalg import (
     eigvals
 )
 
+# Gramiani
 
-# ------------------------------------------------------------
-# Gramianove matrice
-# ------------------------------------------------------------
 
 def gramians(A, B, C):
 
     P = solve_continuous_lyapunov(A, -(B @ B.T))
     Q = solve_continuous_lyapunov(A.T, -(C.T @ C))
 
-    # Osiguravanje simetričnosti Gramianovih matrica
+    # Osiguravanje simetričnosti
 
     P = (P + P.T) / 2
     Q = (Q + Q.T) / 2
@@ -25,17 +23,16 @@ def gramians(A, B, C):
     return P, Q
 
 
-# ------------------------------------------------------------
+
 # Schurova dekompozicija i spektar produkta PQ
-# ------------------------------------------------------------
 
 def _schur_spectrum(P, Q, tol=1e-12):
 
-    # Formiranje produkta Gramianovih matrica
+    # Formiranje produkta Gramiana
 
     M = P @ Q
 
-    # Realna Schurova dekompozicija:
+    # Schurova dekompozicija
     # PQ = U R U^T
 
     R, U = schur(M, output="real")
@@ -83,9 +80,9 @@ def _schur_spectrum(P, Q, tol=1e-12):
     return lam, lam_raw, R, U
 
 
-# ------------------------------------------------------------
+
 # Svojstvene vrijednosti produkta PQ
-# ------------------------------------------------------------
+
 
 def eigenvalues_PQ(P, Q, tol=1e-12):
 
@@ -94,9 +91,8 @@ def eigenvalues_PQ(P, Q, tol=1e-12):
     return lam
 
 
-# ------------------------------------------------------------
+
 # Hankelove singularne vrijednosti
-# ------------------------------------------------------------
 
 def hankel_singular_values(P, Q, tol=1e-12):
 
@@ -105,9 +101,7 @@ def hankel_singular_values(P, Q, tol=1e-12):
     return np.sqrt(lam)
 
 
-# ------------------------------------------------------------
-# Uređene Schurove dekompozicije
-# ------------------------------------------------------------
+# uređene Schurove dekompozicije
 
 def _ordered_schur(M, r, threshold, largest_first):
 
@@ -146,9 +140,8 @@ def _ordered_schur(M, r, threshold, largest_first):
     return R, U
 
 
-# ------------------------------------------------------------
+
 # Schurove baze invarijantnih potprostora
-# ------------------------------------------------------------
 
 def schur_bases(P, Q, r, threshold):
 

@@ -12,10 +12,9 @@ from schur import (
 np.set_printoptions(precision=8, suppress=False)
 
 
-# ------------------------------------------------------------
+
 # 1. Matrice izvornog sustava
 # Safonov i Chiang (1989), tablica I, str. 732.
-# ------------------------------------------------------------
 
 A = np.array([
     [-6, -1,   0,  0,   0,  0,  0,   0,  0,  0],
@@ -53,9 +52,7 @@ D = np.zeros((2, 2))
 n = A.shape[0]
 
 
-# ------------------------------------------------------------
 # 2. Referentne Hankelove singularne vrijednosti
-# ------------------------------------------------------------
 
 # Vrijednosti prethodno dobivene računanjem
 # s 50 decimalnih znamenaka pomoću mpmath.
@@ -79,9 +76,7 @@ sigma_mp = np.array([
 minimalni_red = 6
 
 
-# ------------------------------------------------------------
 # 3. Parametri numeričkog eksperimenta
-# ------------------------------------------------------------
 
 redovi = np.arange(1, minimalni_red + 1)
 
@@ -106,9 +101,7 @@ print(f"Promatrani redovi redukcije: {redovi}")
 print(f"Numerička tolerancija: {tol:.2e}")
 
 
-# ------------------------------------------------------------
 # 4. Primjena Schurove metode za različite redove
-# ------------------------------------------------------------
 
 for r in redovi:
 
@@ -116,8 +109,8 @@ for r in redovi:
     print(f"RED REDUKCIJE r = {r}")
     print("-" * 75)
 
-    # Referentna teorijska granica pogreške.
-    # Može se izračunati i kada numerička
+    # referentna teorijska granica pogreške.
+    # može se izračunati i kada numerička
     # implementacija ne uspije konstruirati model.
 
     granica_mp = 2.0 * np.sum(sigma_mp[r:])
@@ -136,18 +129,16 @@ for r in redovi:
 
         sigma = info["sigma"]
 
-        # ----------------------------------------------------
+
         # 4.1. Provjera dimenzija reduciranog sustava
-        # ----------------------------------------------------
 
         assert Ar.shape == (r, r)
         assert Br.shape == (r, B.shape[1])
         assert Cr.shape == (C.shape[0], r)
         assert np.array_equal(Dr, D)
 
-        # ----------------------------------------------------
+
         # 4.2. Provjera stabilnosti
-        # ----------------------------------------------------
 
         svojstvene_vrijednosti = eigvals(Ar)
 
@@ -159,32 +150,24 @@ for r in redovi:
             najveci_realni_dio < 0
         )
 
-        # ----------------------------------------------------
         # 4.3. Odstupanje od biortogonalnosti
-        # ----------------------------------------------------
 
         biortogonalnost = np.linalg.norm(
             S_L.T @ S_R - np.eye(r),
             2
         )
 
-        # ----------------------------------------------------
         # 4.4. Brojevi uvjetovanosti
-        # ----------------------------------------------------
 
         cond_SL = info["cond_SL"]
         cond_SR = info["cond_SR"]
         cond_E = info["cond_E"]
 
-        # ----------------------------------------------------
         # 4.5. Teorijska granica u Float64
-        # ----------------------------------------------------
 
         granica_float64 = info["error_bound"]
 
-        # ----------------------------------------------------
         # 4.6. Numerička procjena pogreške redukcije
-        # ----------------------------------------------------
 
         if stabilnost:
 
@@ -201,9 +184,7 @@ for r in redovi:
 
             pogreska = np.nan
 
-        # ----------------------------------------------------
         # 4.7. Omjer pogreške i referentne granice
-        # ----------------------------------------------------
 
         if granica_mp > 0 and stabilnost:
 
@@ -213,9 +194,7 @@ for r in redovi:
 
             omjer = np.nan
 
-        # ----------------------------------------------------
         # 4.8. Relativno odstupanje teorijskih granica
-        # ----------------------------------------------------
 
         if granica_mp > 0:
 
@@ -228,25 +207,19 @@ for r in redovi:
 
             odstupanje_granice = np.nan
 
-        # ----------------------------------------------------
         # 4.9. Spektralni razmak
-        # ----------------------------------------------------
 
         spektralni_razmak = (
             sigma[r - 1] - sigma[r]
         )
 
-        # ----------------------------------------------------
         # 4.10. Postotak smanjenja reda
-        # ----------------------------------------------------
 
         smanjenje_reda = (
             (n - r) / n * 100
         )
 
-        # ----------------------------------------------------
         # 4.11. Spremanje rezultata
-        # ----------------------------------------------------
 
         rezultati.append({
             "r": r,
@@ -265,9 +238,7 @@ for r in redovi:
             "smanjenje_reda": smanjenje_reda
         })
 
-        # ----------------------------------------------------
         # 4.12. Ispis rezultata za pojedini red
-        # ----------------------------------------------------
 
         print(f"Smanjenje reda: {smanjenje_reda:.2f} %")
 
@@ -341,9 +312,9 @@ for r in redovi:
         )
 
 
-# ------------------------------------------------------------
+
 # 5. Tablični prikaz pogrešaka redukcije
-# ------------------------------------------------------------
+
 
 print("\nUSPOREDBA POGREŠAKA REDUKCIJE")
 print("=" * 100)
@@ -371,9 +342,7 @@ for rez in rezultati:
     )
 
 
-# ------------------------------------------------------------
 # 6. Tablični prikaz brojeva uvjetovanosti
-# ------------------------------------------------------------
 
 print("\nUSPOREDBA BROJEVA UVJETOVANOSTI")
 print("=" * 85)
@@ -399,9 +368,7 @@ for rez in rezultati:
     )
 
 
-# ------------------------------------------------------------
 # 7. Tablični prikaz stabilnosti i spektralnog razmaka
-# ------------------------------------------------------------
 
 print("\nUSPOREDBA STABILNOSTI I SPEKTRALNOG RAZMAKA")
 print("=" * 85)
@@ -427,9 +394,8 @@ for rez in rezultati:
     )
 
 
-# ------------------------------------------------------------
+
 # 8. Usporedba teorijskih granica
-# ------------------------------------------------------------
 
 print("\nRELATIVNA ODSTUPANJA TEORIJSKIH GRANICA")
 print("=" * 65)
@@ -453,9 +419,7 @@ for rez in rezultati:
     )
 
 
-# ------------------------------------------------------------
 # 9. Numerički nedopušteni redovi redukcije
-# ------------------------------------------------------------
 
 print("\nNUMERIČKI NEDOPUŠTENI REDOVI REDUKCIJE")
 print("=" * 75)
@@ -478,18 +442,17 @@ else:
     print("Svi promatrani redovi uspješno su reducirani.")
 
 
-# ============================================================
+
 # GRAFIČKI PRIKAZ REZULTATA
-# ============================================================
+
 
 mapa = Path(__file__).resolve().parent / "grafovi"
 
 mapa.mkdir(exist_ok=True)
 
 
-# ------------------------------------------------------------
+
 # 10. Priprema podataka za grafove
-# ------------------------------------------------------------
 
 # Za neuspjele redove koristimo NaN kako grafovi
 # ne bi povezivali nepostojeće numeričke rezultate.
@@ -535,7 +498,7 @@ neuspjeli = [
 ]
 
 
-# Nulte vrijednosti ne mogu se prikazati
+# nlte vrijednosti ne mogu se prikazati
 # na logaritamskoj skali.
 
 def pozitivne_vrijednosti(vrijednosti):
@@ -547,9 +510,8 @@ def pozitivne_vrijednosti(vrijednosti):
     )
 
 
-# ------------------------------------------------------------
 # GRAF 1: Utjecaj reda redukcije na pogrešku
-# ------------------------------------------------------------
+
 
 plt.figure(figsize=(8, 5))
 
@@ -580,7 +542,7 @@ plt.semilogy(
     label="Referentna granica (mpmath)"
 )
 
-# Red redukcije korišten u izvornom članku.
+# red redukcije korišten u izvornom članku
 
 plt.axvline(
     4,
@@ -590,8 +552,8 @@ plt.axvline(
     label="Red redukcije iz članka"
 )
 
-# Označavanje redova za koje algoritam nije
-# uspješno konstruirao reducirani model.
+#označavanje redova za koje algoritam nije
+# uspješno konstruirao reducirani model
 
 for i, r in enumerate(neuspjeli):
 
@@ -632,9 +594,7 @@ plt.close()
 print("\nGraf 1 uspješno je spremljen.")
 
 
-# ------------------------------------------------------------
 # GRAF 2: Utjecaj reda redukcije na uvjetovanost
-# ------------------------------------------------------------
 
 plt.figure(figsize=(8, 5))
 
@@ -712,9 +672,8 @@ plt.close()
 print("Graf 2 uspješno je spremljen.")
 
 
-# ------------------------------------------------------------
+
 # GRAF 3: Utjecaj reda redukcije na biortogonalnost
-# ------------------------------------------------------------
 
 plt.figure(figsize=(8, 5))
 
@@ -787,9 +746,8 @@ plt.close()
 print("Graf 3 uspješno je spremljen.")
 
 
-# ------------------------------------------------------------
 # 11. Završetak programa
-# ------------------------------------------------------------
+
 
 print("\n" + "=" * 75)
 

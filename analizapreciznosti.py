@@ -10,9 +10,7 @@ mp.mp.dps = 50
 np.set_printoptions(precision=10, suppress=False)
 
 
-# ------------------------------------------------------------
 # 1. Matrice izvornog sustava
-# ------------------------------------------------------------
 
 A = np.array([
     [-6, -1,   0,  0,   0,  0,  0,   0,  0,  0],
@@ -48,9 +46,7 @@ C = np.array([
 r = 4
 
 
-# ------------------------------------------------------------
 # 2. Pretvorba u aritmetiku povećane preciznosti
-# ------------------------------------------------------------
 
 def pretvori_matricu(M):
     """
@@ -63,9 +59,8 @@ def pretvori_matricu(M):
     ])
 
 
-# ------------------------------------------------------------
+
 # 3. Rješavanje Lyapunovljeve jednadžbe
-# ------------------------------------------------------------
 
 def lyapunov_mp(A, F):
     """
@@ -111,10 +106,8 @@ def lyapunov_mp(A, F):
     return (X + X.T) / 2
 
 
-# ------------------------------------------------------------
 # 4. Hankelove singularne vrijednosti
 #    u aritmetici povećane preciznosti
-# ------------------------------------------------------------
 
 def hankel_mp(A, B, C):
 
@@ -202,9 +195,7 @@ def hankel_mp(A, B, C):
     return sigma, P, Q, lam
 
 
-# ------------------------------------------------------------
 # 5. Standardna dvostruka preciznost
-# ------------------------------------------------------------
 
 print("ANALIZA NUMERIČKE PRECIZNOSTI")
 print("=" * 80)
@@ -218,9 +209,7 @@ sigma_float64 = hankel_singular_values(P, Q)
 print("Izračun u Float64 završen.")
 
 
-# ------------------------------------------------------------
 # 6. Povećana preciznost
-# ------------------------------------------------------------
 
 print(
     f"\nRačunam s {mp.mp.dps} decimalnih znamenaka...",
@@ -232,9 +221,7 @@ sigma_mp, P_mp, Q_mp, lam_mp = hankel_mp(A, B, C)
 print("\nIzračun povećane preciznosti završen.")
 
 
-# ------------------------------------------------------------
 # 7. Vrijednosti iz izvornog članka
-# ------------------------------------------------------------
 
 sigma_clanak = np.array([
     2.5001e2,
@@ -250,9 +237,7 @@ sigma_clanak = np.array([
 ])
 
 
-# ------------------------------------------------------------
 # 8. Usporedba Hankelovih singularnih vrijednosti
-# ------------------------------------------------------------
 
 print("\nUSPOREDBA HANKELOVIH SINGULARNIH VRIJEDNOSTI")
 print("=" * 80)
@@ -276,9 +261,7 @@ for i in range(len(sigma_clanak)):
     )
 
 
-# ------------------------------------------------------------
 # 9. Svojstvene vrijednosti PQ prije obrade
-# ------------------------------------------------------------
 
 print("\nSVOJSTVENE VRIJEDNOSTI PQ PRIJE OBRADE")
 print("=" * 80)
@@ -304,9 +287,7 @@ for vrijednost in sorted(
     print(mp.nstr(vrijednost, 20))
 
 
-# ------------------------------------------------------------
 # 10. Usporedba teorijskih granica pogreške
-# ------------------------------------------------------------
 
 granica_float64 = 2 * np.sum(sigma_float64[r:])
 
@@ -324,9 +305,7 @@ print(f"Float64:      {granica_float64:.12e}")
 print(f"50 znamenaka: {mp.nstr(granica_mp, 16)}")
 
 
-# ------------------------------------------------------------
 # 11. Odstupanja Float64 od povećane preciznosti
-# ------------------------------------------------------------
 
 print("\nODSTUPANJA FLOAT64 OD POVEĆANE PRECIZNOSTI")
 print("=" * 80)
@@ -360,9 +339,7 @@ for i in range(len(sigma_mp)):
         )
 
 
-# ------------------------------------------------------------
 # 12. Uvjetovanost Gramianovih matrica
-# ------------------------------------------------------------
 
 print("\nNUMERIČKA SVOJSTVA GRAMIANOVIH MATRICA")
 print("=" * 80)
@@ -389,9 +366,7 @@ print("\nStrojni epsilon za Float64:")
 print(np.finfo(float).eps)
 
 
-# ------------------------------------------------------------
 # 13. Provjera Lyapunovljevih jednadžbi
-# ------------------------------------------------------------
 
 A_mp = pretvori_matricu(A)
 B_mp = pretvori_matricu(B)
@@ -472,9 +447,7 @@ print("Broj nultih HSV:", n - rang_OK)
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-# ------------------------------------------------------------
 # Graf utjecaja računalne preciznosti
-# ------------------------------------------------------------
 
 mapa = Path(__file__).resolve().parent / "grafovi"
 mapa.mkdir(exist_ok=True)
